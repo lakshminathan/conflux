@@ -1,0 +1,123 @@
+/* Alerts, checks and channels. Colours come from the shared tokens only. */
+.ql-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ql-panel { padding-top: 18px; }
+.ql-tab { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.ql-toolbar { display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
+.ql-toolbar p { font-size: 13px; margin-top: 3px; max-width: 72ch; }
+.ql-inline { min-width: 190px; }
+.ql-link { font-weight: 600; text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
+.ql-link:hover { color: var(--accent); text-decoration-color: currentColor; }
+.ql-ok { color: var(--green); }
+.ql-bad { color: var(--red); }
+
+/* summary strip */
+.ql-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.ql-tile { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--border-strong); border-radius: var(--radius); }
+.ql-tile.hot { border-top-color: var(--red); }
+.ql-tile.sev-critical { border-top-color: var(--red); }
+.ql-tile.sev-warning { border-top-color: var(--amber); }
+.ql-tile.sev-info { border-top-color: var(--blue); }
+.ql-tile-n { font-size: 24px; font-weight: 650; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; line-height: 1.2; }
+.ql-tile-l { font-size: 12px; color: var(--text-dim); }
+
+/* alert list */
+.ql-alerts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.ql-alert { display: flex; align-items: flex-start; gap: 16px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--border-strong); border-radius: var(--radius); }
+.ql-alert.sev-critical { border-left-color: var(--red); }
+.ql-alert.sev-warning { border-left-color: var(--amber); }
+.ql-alert.sev-info { border-left-color: var(--blue); }
+.ql-alert.resolved { border-left-color: var(--green); background: var(--bg-raised); }
+.ql-alert-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 7px; }
+.ql-alert-top { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+.ql-alert-top h3 { font-size: 14.5px; overflow-wrap: anywhere; }
+.ql-alert-msg { overflow-wrap: anywhere; }
+.ql-alert-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--text-dim); }
+.ql-alert-actions { display: flex; gap: 8px; flex: none; flex-wrap: wrap; justify-content: flex-end; }
+.ql-keys { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 12px; }
+.ql-key { display: inline-flex; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-raised); color: var(--text); font-size: 11.5px; max-width: 100%; overflow-wrap: anywhere; }
+a.ql-key:hover { border-color: var(--accent); color: var(--accent); }
+
+/* checks table */
+.ql-checks-table td { white-space: normal; vertical-align: top; max-width: none; overflow: visible; }
+.ql-checks-table tr.ql-off td:not(:first-child):not(:last-child) { opacity: .6; }
+.ql-check-name { min-width: 190px; max-width: 420px !important; }
+/* Seven columns have to fit a 1280px window without the row actions scrolling out of reach. */
+.ql-checks-table th, .ql-checks-table td { padding-left: 8px; padding-right: 8px; }
+.ql-checks-table td:nth-child(6) { min-width: 150px; }
+.ql-check-name strong { display: block; overflow-wrap: anywhere; }
+.ql-check-spec { display: block; font-size: 12px; overflow-wrap: anywhere; }
+.ql-last { min-width: 200px; max-width: 340px !important; }
+.ql-last-top { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.ql-last-msg { display: block; font-size: 12px; margin-top: 3px; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.ql-row-actions { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.ql-switch { width: 34px; height: 20px; flex: none; padding: 0; border-radius: 999px; cursor: pointer; border: 1px solid var(--border-strong); background: var(--surface-3); position: relative; transition: background .15s, border-color .15s; }
+.ql-switch span { position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--text-dim); transition: transform .15s, background .15s; }
+.ql-switch.on { background: var(--accent-soft); border-color: var(--accent); }
+.ql-switch.on span { transform: translateX(14px); background: var(--accent); }
+.ql-switch:disabled { opacity: .6; cursor: progress; }
+
+/* check editor */
+.ql-kinds { display: flex; flex-direction: column; gap: 18px; }
+.ql-kinds section { display: flex; flex-direction: column; gap: 8px; }
+.ql-kind-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.ql-kind { display: flex; flex-direction: column; gap: 5px; text-align: left; padding: 13px 14px; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer; font: inherit; transition: border-color .15s, background .15s; }
+.ql-kind:hover { border-color: var(--accent); background: var(--accent-soft); }
+.ql-kind-name { font-weight: 600; font-size: 14px; }
+.ql-kind-desc { font-size: 12.5px; color: var(--text-dim); }
+.ql-fs { margin: 0; padding: 14px 16px 16px; border: 1px solid var(--border); border-radius: var(--radius); display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.ql-fs legend { padding: 0 6px; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-dim); }
+.ql-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
+.ql-unit { display: flex; align-items: center; gap: 8px; }
+.ql-unit .input { flex: 1; min-width: 0; }
+.ql-unit .select { width: auto; flex: none; }
+.ql-unit > span { flex: none; font-size: 12.5px; color: var(--text-dim); }
+.ql-right { font-size: 12px !important; color: var(--text-dim) !important; }
+.ql-right strong { color: var(--green); letter-spacing: .03em; }
+.ql-checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 2px 14px; max-height: 190px; overflow: auto; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); }
+.ql-check { display: inline-flex; align-items: center; gap: 8px; min-height: 28px; font-size: 13px; cursor: pointer; color: var(--text); }
+.ql-desc { min-height: 58px; }
+.ql-sev { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.ql-sev-opt { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; align-items: center; padding: 9px 11px; border: 1px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; background: var(--surface); }
+.ql-sev-opt input { accent-color: var(--accent); margin: 0; }
+.ql-sev-opt.on { border-color: var(--accent); background: var(--accent-soft); }
+.ql-sev-opt:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ql-sev-name { font-weight: 600; font-size: 13px; }
+.ql-sev-opt.sev-critical .ql-sev-name { color: var(--red); }
+.ql-sev-opt.sev-warning .ql-sev-name { color: var(--amber); }
+.ql-sev-opt.sev-info .ql-sev-name { color: var(--blue); }
+.ql-sev-mean { grid-column: 1 / -1; font-size: 12px; color: var(--text-dim); }
+.ql-test { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border: 1px dashed var(--border-strong); border-radius: var(--radius); background: var(--bg-raised); }
+.ql-test-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.ql-test-head p { font-size: 12.5px; margin-top: 2px; }
+.ql-test-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.ql-test-list li { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.ql-test-top { display: flex; align-items: center; gap: 10px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.ql-test-msg { font-size: 13px; overflow-wrap: anywhere; }
+.ql-stale { font-size: 12px; color: var(--amber); margin-bottom: 6px; }
+.ql-need { font-size: 12.5px; color: var(--text-dim); }
+
+/* channels */
+.ql-channels { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.ql-channel { display: flex; align-items: flex-start; gap: 16px; }
+.ql-channel.off .ql-channel-main { opacity: .7; }
+.ql-channel-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 7px; }
+.ql-channel-top { display: flex; align-items: center; gap: 9px; }
+.ql-channel-top svg { color: var(--violet); flex: none; }
+.ql-channel-top h3 { font-size: 14.5px; overflow-wrap: anywhere; }
+.ql-channel-url { overflow-wrap: anywhere; color: var(--text-dim); }
+.ql-channel-sev { display: inline-flex; align-items: center; gap: 6px; }
+.ql-test-out { font-size: 12.5px; overflow-wrap: anywhere; }
+.ql-payload { display: flex; flex-direction: column; gap: 8px; }
+.ql-payload p { font-size: 13px; max-width: 80ch; }
+.ql-pre { margin: 0; padding: 12px 14px; max-height: 320px; overflow: auto; background: var(--bg-raised); border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 12px; line-height: 1.55; }
+
+@media (max-width: 760px) {
+  .ql-alert, .ql-channel { flex-direction: column; }
+  .ql-grid2, .ql-sev { grid-template-columns: 1fr; }
+}
+.ql-checks-table .badge { white-space: nowrap; }
+/* The actions column keeps a fixed width; the two-step delete question wraps under the buttons instead of widening the table. */
+.ql-checks-table td:last-child { width: 192px; min-width: 192px; }
+.ql-checks-table .ql-row-actions { flex-wrap: wrap; }
+.ql-checks-table .cx-confirm { flex-wrap: wrap; max-width: 176px; padding: 5px 6px; }
+.ql-checks-table .cx-confirm-prompt { white-space: normal; flex-basis: 100%; }

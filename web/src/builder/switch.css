@@ -1,0 +1,11 @@
+.cfx-switch {
+  width: 34px; height: 20px; flex: none; padding: 0; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--border-control); background: var(--surface-3); position: relative; transition: background .15s, border-color .15s;
+}
+.cfx-switch span {
+  position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%;
+  background: var(--surface); box-shadow: 0 0 0 1px var(--border-control), 0 1px 2px rgba(16, 26, 43, .2); transition: transform .15s, background .15s;
+}
+.cfx-switch.on { background: var(--accent); border-color: var(--accent); }
+.cfx-switch.on span { transform: translateX(14px); background: #ffffff; box-shadow: 0 1px 2px rgba(16, 26, 43, .25); }
+.cfx-switch:disabled { opacity: .5; cursor: not-allowed; }

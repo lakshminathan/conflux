@@ -1,0 +1,75 @@
+.page > .banner { margin-bottom: 16px; }
+.md-tile { display: inline-grid; place-items: center; width: 34px; height: 34px; flex: none; border-radius: var(--radius-sm); background: var(--accent-soft); color: var(--accent); }
+
+.md-list { display: flex; flex-direction: column; gap: 10px; }
+.md-card { display: flex; align-items: center; gap: 8px; padding: 6px 10px 6px 6px; transition: border-color .15s; }
+.md-card:hover { border-color: var(--border-strong); }
+.md-card-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; padding: 10px; background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: var(--radius-sm); }
+.md-card-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.md-card-name { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14.5px; }
+.md-card-desc { font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.md-card-stats { display: flex; gap: 22px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.md-card-stats strong { font-weight: 600; }
+
+.md-meta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 14px 16px; }
+.md-fields-head { margin-top: 4px; }
+.md-fields-empty { padding: 22px; }
+.md-grid { border: 1px solid var(--border); border-radius: var(--radius); overflow-x: auto; }
+.md-grid-row { display: grid; grid-template-columns: minmax(140px, 1.3fr) 112px 44px 44px 150px minmax(140px, 1.5fr) 96px; gap: 8px; align-items: center; padding: 6px 10px; border-bottom: 1px solid var(--border); min-width: 860px; }
+.md-grid-row:last-child { border-bottom: 0; }
+.md-grid-head { background: var(--surface-2); font-size: 12px; font-weight: 600; color: var(--text-dim); padding: 8px 10px; }
+.md-grid-head > span:nth-child(3), .md-grid-head > span:nth-child(4) { text-align: center; }
+.md-center { display: grid; place-items: center; }
+.md-actions { display: flex; justify-content: flex-end; gap: 2px; }
+.md-invalid { border-color: var(--red); }
+.md-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.md-grid-head { position: relative; }
+
+.md-ready { display: flex; gap: 10px; align-items: flex-start; }
+.md-ready svg { flex: none; margin-top: 2px; }
+.md-role-chip { display: inline-block; margin: 2px 6px 2px 0; padding: 1px 6px; border-radius: 4px; background: rgba(16, 26, 43, .07); }
+.md-problems { margin: 0; padding-left: 18px; }
+
+.md-records { gap: 12px; }
+.md-search { position: relative; width: min(340px, 100%); }
+.md-search svg { position: absolute; left: 10px; top: 9px; color: var(--text-faint); pointer-events: none; }
+.md-search .input { padding-left: 32px; }
+.md-constraints { gap: 6px; }
+.modal-foot .spacer { flex: 1; }
+@media (max-width: 720px) { .md-meta { grid-template-columns: 1fr; } .md-card-stats { display: none; } }
+
+/* roles: grouped picker, readiness, legend */
+.md-ready-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; }
+.md-ready-idle { padding: 10px 13px; border-radius: var(--radius-sm); font-size: 13px; border: 1px dashed var(--border-strong); color: var(--text-dim); background: var(--surface); }
+.md-ready-idle strong { color: var(--text); }
+.md-roles-help { border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); }
+.md-roles-help summary { padding: 9px 13px; font-size: 13px; font-weight: 500; cursor: pointer; color: var(--text-dim); border-radius: var(--radius-sm); }
+.md-roles-help[open] summary { border-bottom: 1px solid var(--border); color: var(--text); }
+.md-roles-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 12px 14px 14px; font-size: 12.5px; }
+.md-roles-cols h4 { font-size: 13px; }
+.md-roles-cols p { margin: 2px 0 8px; }
+.md-roles-cols dl { margin: 0; display: flex; flex-direction: column; gap: 4px; }
+.md-roles-cols dl > div { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 8px; }
+.md-roles-cols dt code { font-size: 11.5px; }
+.md-roles-cols dd { margin: 0; color: var(--text-dim); }
+.md-fields-head { flex-wrap: wrap; }
+
+/* records: row actions and the entry form */
+.md-records-bar { flex-wrap: wrap; }
+.md-rec-table th.md-rec-actions-h { width: 1%; }
+.md-rec-table td.md-rec-actions { overflow: visible; max-width: none; padding: 3px 6px; }
+.md-rec-table td.md-rec-actions > * { vertical-align: middle; }
+.md-rec-del { color: var(--text-dim); }
+.md-rec-del:hover { color: var(--red); }
+.md-record-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
+.md-record-form .md-rec-wide { grid-column: 1 / -1; }
+.md-record-form label { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.md-record-form label .mono { color: var(--text); font-size: 12.5px; }
+.md-rec-badge { height: 17px; padding: 0 6px; font-size: 10px; }
+.md-rec-type { margin-left: auto; font-size: 11px; font-weight: 400; }
+.md-record-form .input[readonly], .md-record-form .textarea[readonly] { background: var(--surface-2); color: var(--text-dim); }
+.md-form-count { margin-right: auto; font-size: 12.5px; color: var(--red); }
+@media (max-width: 720px) { .md-record-form, .md-roles-cols { grid-template-columns: 1fr; } }
+
+/* the field grid keeps its height; the dialog body scrolls instead */
+.md-grid, .md-ready-pair, .md-roles-help, .md-ready { flex-shrink: 0; }

@@ -1,0 +1,20 @@
+/* Connection picker + editor dialogs (shared by the flow map and the list view). */
+.cn-badge-when { font-weight: 500; opacity: .8; }
+
+.cn-picker { gap: 20px; }
+.cn-picker-head { margin-bottom: 8px; }
+.cn-picker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+.cn-pick { display: flex; align-items: flex-start; gap: 12px; text-align: left; font: inherit; color: inherit; padding: 13px; }
+.cn-pick-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.cn-pick-text .muted { font-size: 12.5px; }
+.cn-pick-label { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+
+.cn-settings[hidden] { display: none; }
+.cn-settings { gap: 14px; }
+.cn-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
+.cn-settings .divider { margin: 2px 0; width: 100%; }
+.cn-sample { gap: 14px; }
+.cn-columns { display: flex; flex-wrap: wrap; gap: 6px; }
+.cn-col-type { font-weight: 500; opacity: .7; }
+.modal-foot .spacer { flex: 1; }
+@media (max-width: 720px) { .cn-meta { grid-template-columns: 1fr; } }
